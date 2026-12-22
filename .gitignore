@@ -24,8 +24,8 @@ data/
 delete/
 
 # Large raw experimental artifacts
-results/runs/
-results/metrics/per_episode.csv
+results/**/runs/
+results/**/per_episode.csv
 
 # Exploratory notebooks may contain local paths and large outputs.
 notebooks/*.ipynb

@@ -71,11 +71,11 @@ Identifiability, 5,165 nonzero-effect episodes (Table 1 of the paper):
 | *Zero-effect anchor* | 0.000 | 0.674 |
 
 Full tables with 95% bootstrap intervals are in
-[`results/paper_artifacts/`](results/paper_artifacts/).
+[`results/fmts_neurips2026/paper_artifacts/`](results/fmts_neurips2026/paper_artifacts/).
 
 <p align="center">
-  <img src="results/figures/figure1a_in_window.png" width="48%" alt="Effect Delta MAE during the intervention">
-  <img src="results/figures/figure1b_post_window.png" width="48%" alt="Effect Delta MAE after the intervention">
+  <img src="results/fmts_neurips2026/figures/figure1a_in_window.png" width="48%" alt="Effect Delta MAE during the intervention">
+  <img src="results/fmts_neurips2026/figures/figure1b_post_window.png" width="48%" alt="Effect Delta MAE after the intervention">
 </p>
 <p align="center"><em>Figure 1. Effect Delta MAE by query offset on the Continuous suite, during (left) and after (right) the intervention.</em></p>
 
@@ -171,7 +171,7 @@ jupyter notebook notebooks/fmts_workshop_tables_figures.ipynb
 ```
 
 The notebook loads no model; it reads `results/metrics/` and writes the
-tables to `results/paper_artifacts/` and Figure 1 to `results/figures/`.
+tables to `results/fmts_neurips2026/paper_artifacts/` and Figure 1 to `results/fmts_neurips2026/figures/`.
 `notebooks/suites_overview.ipynb` documents and checks the benchmark
 properties the probe relies on.
 

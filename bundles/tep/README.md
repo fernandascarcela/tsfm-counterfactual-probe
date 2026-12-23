@@ -155,7 +155,7 @@ The error by queried row, pooled over the doses:
 | Separator level | Separator cooling-water temperature | 0.27 | 2.06 | 1.26 |
 | Separator level | Reactor pressure | 0.40 | 0.56 | 0.65 |
 
-In the separator level loop, the cooling-water temperature responds only in the first two rows. Its effect at rows 12 and 24 is close to zero, so its pooled error comes from row 2 alone. Report this outcome by row.
+In the separator level loop, the cooling-water temperature responds with a short pulse. The effect is largest in rows 1 to 3, has the opposite sign in rows 5 to 7, and stays below a tenth of its peak from row 8 on. Its effect at rows 12 and 24 is close to zero, so its pooled error comes from row 2 alone. Report this outcome by row.
 
 A tracking outcome follows the set-point because the controller makes it do so. A forecaster can score there by following the covariate. A downstream outcome needs the response of the plant.
 

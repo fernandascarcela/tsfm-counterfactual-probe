@@ -71,7 +71,9 @@ LOOPS = {
     "separator_level": Loop("ctrl7", "separator_level", 2.0),
     "stripper_level": Loop("ctrl8", "stripper_level", 2.0),
 }
-
+#: Loops that pass :func:`gate` on the scored seeds. The stripper level fails it, because one
+#: downward step of dose 8 ends in a safety shutdown. Its pairs are for diagnosis only.
+PASSED = ("reactor_temperature", "separator_level")
 
 #: Queried rows after the onset, counted from 1: 6, 36 and 72 minutes. Chosen on the pilot,
 #: because most outcomes respond there.
@@ -424,7 +426,7 @@ def effect_table(pairs: Pairs, cols: Columns, window_rows: tuple[int, ...]) -> l
                         "nonzero_fraction": float((e != 0).mean()),
                         "mean": float(e.mean()),
                         "variance": float(e.var()),
-                        # a plant can saturate in one direction only, so never pool them
+                        # the plant can respond differently in the two directions, so never pool
                         "gain_above": float(
                             e[above] @ x[above] / (x[above] @ x[above])
                         ),
@@ -583,7 +585,7 @@ def make_episodes(
 
 def load_episodes(
     folder: str | Path,
-    loops: tuple[str, ...] = tuple(LOOPS),
+    loops: tuple[str, ...] = PASSED,
     outcomes: str = "headline",
     doses: tuple[float, ...] = DOSES,
     window_rows: tuple[int, ...] = QUERY_ROWS,
@@ -595,7 +597,7 @@ def load_episodes(
 
     Args:
         folder: Folder with one ``<loop>.npz`` per loop.
-        loops: Loops to load.
+        loops: Loops to load. The default is every loop that passes the gate.
         outcomes: ``"headline"``, ``"secondary"`` or ``"all"``.
         doses: Dose sizes to load.
         window_rows: Queried rows after the onset, counted from 1.
@@ -607,8 +609,8 @@ def load_episodes(
         The episodes of all loops.
 
     Raises:
-        ValueError: If a loop fails the gate, a statistic differs from the published one, or
-            ``outcomes`` is unknown.
+        ValueError: If a loop fails the gate, a statistic differs from the published one,
+            ``outcomes`` is unknown, or the selection holds no episode.
     """
     if outcomes not in ("headline", "secondary", "all"):
         raise ValueError("outcomes must be 'headline', 'secondary' or 'all'")
@@ -627,6 +629,9 @@ def load_episodes(
             "secondary": tuple(o for o in pairs.loop.outcomes if o not in headline),
         }[outcomes]
         episodes += make_episodes(pairs, chosen, doses, window_rows, null_control)
+    if not episodes:
+        # both passing loops have headline outcomes only, so "secondary" would score nothing
+        raise ValueError(f"no {outcomes} outcome in {loops}")
     return episodes
 
 
@@ -638,11 +643,36 @@ def report(pairs: Pairs, queried: tuple[int, ...] = QUERY_ROWS) -> dict:
         queried: Queried rows after the onset, counted from 1.
 
     Returns:
-        A dict that can be written as JSON.
+        A dict that can be written as JSON. For a loop that fails the gate it lists the
+        failing pairs and holds no effect statistics.
 
     Raises:
         ValueError: If the gate cannot be evaluated.
     """
+    verdict = gate(pairs)
+    summary = {
+        "loop": pairs.meta["loop"],
+        "split": pairs.meta["split"],
+        "histories": len(pairs.seeds),
+        "meta": pairs.meta,
+        "gate": verdict,
+        "do_values_above_mean": int((pairs.dose[:, 0] > 0).sum()),
+    }
+    if not verdict["passed"]:
+        # statistics over the surviving pairs would be selected on the outcome
+        finite_rows = np.isfinite(pairs.arms).all(3).sum(2)
+        broken = ~pairs.alive[:, 1:] | (finite_rows < pairs.arms.shape[2])
+        return summary | {
+            "stopped_arms": [
+                {
+                    "seed": int(pairs.seeds[i]),
+                    "dose": float(pairs.dose[i, d]),
+                    "do_value": float(pairs.do_value[i, d]),
+                    "finite_window_rows": int(finite_rows[i, d]),
+                }
+                for i, d in np.argwhere(broken)
+            ]
+        }
     cols = columns(pairs)
     truth, predicted = cols.effect, context_regression(cols)
     doses, window = pairs.meta["doses"], truth.shape[2]
@@ -663,13 +693,7 @@ def report(pairs: Pairs, queried: tuple[int, ...] = QUERY_ROWS) -> dict:
             "rms_effect": anchor.tolist(),
             "regression_nrmse": (error / anchor).tolist(),
         }
-    return {
-        "loop": pairs.meta["loop"],
-        "split": pairs.meta["split"],
-        "histories": len(pairs.seeds),
-        "meta": pairs.meta,
-        "gate": gate(pairs),
-        "do_values_above_mean": int((pairs.dose[:, 0] > 0).sum()),
+    return summary | {
         "setpoint_deviation": {
             "mean": float(cols.scale[:, 0].mean()),
             "std": float(cols.scale[:, 0].std()),
@@ -709,7 +733,7 @@ def main() -> None:
             f"{loop}: {verdict['pairs']} pairs, {verdict['failing_pairs']} failing, "
             f"gate {'passed' if verdict['passed'] else 'FAILED'}"
         )
-        for r in result["context_regression"]:
+        for r in result.get("context_regression", ()):
             if r["dose"] == "all" and r["rows"] == "queried":
                 print(
                     f"  {r['outcome']:37s} regression nRMSE {r['nrmse']:.2f} "

@@ -1,0 +1,1265 @@
+{
+ "loop": "reactor_temperature",
+ "split": "scored",
+ "histories": 250,
+ "meta": {
+  "design": {
+   "burn_in_s": 3600,
+   "context": 256,
+   "first_change": [
+    4,
+    12
+   ],
+   "gap": [
+    6,
+    19
+   ],
+   "row_s": 180,
+   "window": 24
+  },
+  "doses": [
+   0.5,
+   1.0,
+   2.0,
+   4.0,
+   8.0
+  ],
+  "loop": "reactor_temperature",
+  "machine": "Linux x86_64",
+  "master_seed": 20261223,
+  "numpy": "2.1.3",
+  "python": "3.12.15",
+  "simulator": {
+   "package": "tep",
+   "released_with_commit": "9a6c8e5fcef4a2850778704e7793c87b0a187005",
+   "source_sha256": "ae880df8fe5a492882e19ec55b8b95c75f8cd38f235d9511bec8c5aa243e7f09",
+   "version": "2.5.0"
+  },
+  "split": "scored"
+ },
+ "gate": {
+  "pairs": 1250,
+  "failing_pairs": 0,
+  "failures_per_check": {
+   "same_state_at_onset": 0,
+   "setpoint_held": 0,
+   "finite": 0,
+   "no_shutdown": 0,
+   "same_noise": 0,
+   "hold_arm_repeats": 0
+  },
+  "failing_seeds": [],
+  "passed": true
+ },
+ "do_values_above_mean": 125,
+ "setpoint_deviation": {
+  "mean": 0.2719183145575836,
+  "std": 0.028629428529343724
+ },
+ "effects": [
+  {
+   "outcome": "reactor_temperature",
+   "dose": 0.5,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.011775692111271777,
+   "variance": 0.33916612745385444,
+   "gain_above": 0.4992922153168512,
+   "gain_below": 0.4836675394974551
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 0.5,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.032092174348076,
+   "variance": 1.1427034469755162,
+   "gain_above": 0.9006873164578838,
+   "gain_below": 0.9013172877777328
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 0.5,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03245536700479427,
+   "variance": 1.1722787087429505,
+   "gain_above": 0.912645338534046,
+   "gain_below": 0.9126144899893165
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 1.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.006159862964878007,
+   "variance": 0.5270914705189443,
+   "gain_above": 0.503411700682275,
+   "gain_below": 0.4800785737000362
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 1.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.033153729273185446,
+   "variance": 1.7776734259435603,
+   "gain_above": 0.9011886770869726,
+   "gain_below": 0.9023636055373965
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 1.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.032292169746321195,
+   "variance": 1.822779475164229,
+   "gain_above": 0.9138753648454773,
+   "gain_below": 0.9126158607673136
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 2.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.013969131366359239,
+   "variance": 1.270392192575802,
+   "gain_above": 0.5094435769860732,
+   "gain_below": 0.4757857128491015
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 2.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.038701272600581996,
+   "variance": 4.278201291438518,
+   "gain_above": 0.9006519358710608,
+   "gain_below": 0.9057718545186748
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 2.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03236120103152624,
+   "variance": 4.37533393040038,
+   "gain_above": 0.9142433704751384,
+   "gain_below": 0.9128462371086192
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 4.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.06414658614514991,
+   "variance": 4.341260674026072,
+   "gain_above": 0.5190141300248207,
+   "gain_below": 0.47976494642260376
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 4.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.06437664507430324,
+   "variance": 14.386373830778663,
+   "gain_above": 0.9030940981581747,
+   "gain_below": 0.917319365857107
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 4.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03090174282515349,
+   "variance": 14.512910071752069,
+   "gain_above": 0.9154185178311623,
+   "gain_below": 0.9132831932939071
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 8.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.41560420133007525,
+   "variance": 19.682755653528638,
+   "gain_above": 0.49520552425239667,
+   "gain_below": 0.596578312420872
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 8.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.08665082985835541,
+   "variance": 59.52791222852768,
+   "gain_above": 0.9465599273112818,
+   "gain_below": 0.9582422508879226
+  },
+  {
+   "outcome": "reactor_temperature",
+   "dose": 8.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": 0.06571305942631851,
+   "variance": 56.0332272130917,
+   "gain_above": 0.9367439125492583,
+   "gain_below": 0.911721085410561
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 0.5,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.014484818252535257,
+   "variance": 0.252140157231874,
+   "gain_above": 0.41852801385445015,
+   "gain_below": 0.4234470896269562
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 0.5,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03335486334004906,
+   "variance": 1.5802017351851634,
+   "gain_above": 1.0492216298800814,
+   "gain_below": 1.0586497946931102
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 0.5,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03650787903334627,
+   "variance": 1.9410244511526946,
+   "gain_above": 1.1614083478658637,
+   "gain_below": 1.1743688473308864
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 1.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.01280564031175308,
+   "variance": 0.3873041042476562,
+   "gain_above": 0.4184838494595981,
+   "gain_below": 0.4193900760848828
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 1.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.031222216450211972,
+   "variance": 2.426115504523651,
+   "gain_above": 1.048002719361191,
+   "gain_below": 1.0489768756939262
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 1.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03675150445193231,
+   "variance": 2.9805485631827473,
+   "gain_above": 1.159150268068238,
+   "gain_below": 1.1646704025829993
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 2.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.007874016560066012,
+   "variance": 0.9230343000478108,
+   "gain_above": 0.4199903585747623,
+   "gain_below": 0.41529531593431407
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 2.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.026984760095497086,
+   "variance": 5.777807435945222,
+   "gain_above": 1.0480127192621793,
+   "gain_below": 1.041421824361814
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 2.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.041280140024100166,
+   "variance": 7.092253989992056,
+   "gain_above": 1.155712339182594,
+   "gain_below": 1.15871772613991
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 4.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.00809487949601077,
+   "variance": 3.0175352425067006,
+   "gain_above": 0.41510025829286995,
+   "gain_below": 0.41417178104354085
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 4.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.01734198814654951,
+   "variance": 19.12251636042785,
+   "gain_above": 1.0491337714046018,
+   "gain_below": 1.0391382290410958
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 4.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.06112532919249867,
+   "variance": 23.434355661843764,
+   "gain_above": 1.1513706886687576,
+   "gain_below": 1.1599539657390268
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 8.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.37741774586319277,
+   "variance": 8.307917950360652,
+   "gain_above": 0.3064701720771655,
+   "gain_below": 0.39722606218345985
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 8.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.0351930675649855,
+   "variance": 72.6678091975995,
+   "gain_above": 1.0561650891299943,
+   "gain_below": 1.037468310926826
+  },
+  {
+   "outcome": "separator_temperature",
+   "dose": 8.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.04701898024529943,
+   "variance": 90.35933292535695,
+   "gain_above": 1.1668641766194734,
+   "gain_below": 1.167393779312788
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 0.5,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.02325883095705327,
+   "variance": 0.30951264445746685,
+   "gain_above": 0.4620081481389561,
+   "gain_below": 0.4724827168503459
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 0.5,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03211398991430751,
+   "variance": 1.2750166658722297,
+   "gain_above": 0.9500611235025271,
+   "gain_below": 0.9489640744824002
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 0.5,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03533698232966853,
+   "variance": 1.7342731885655325,
+   "gain_above": 1.1074539920970745,
+   "gain_below": 1.1069239050046886
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 1.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.019882219547787808,
+   "variance": 0.4782986769566444,
+   "gain_above": 0.4616664789173022,
+   "gain_below": 0.4706248125606731
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 1.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.02695995523480785,
+   "variance": 1.9678238437071458,
+   "gain_above": 0.9501588581940915,
+   "gain_below": 0.9431543151118787
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 1.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03311929595290852,
+   "variance": 2.675976847796016,
+   "gain_above": 1.1056786383302568,
+   "gain_below": 1.1015128359110158
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 2.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.009597009426135334,
+   "variance": 1.1425041547765786,
+   "gain_above": 0.46595276986658335,
+   "gain_below": 0.46498643008727897
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 2.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": -0.013340874564081687,
+   "variance": 4.698707044683508,
+   "gain_above": 0.9527838783982395,
+   "gain_below": 0.9360160056122667
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 2.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03196628535846544,
+   "variance": 6.379387114328872,
+   "gain_above": 1.102472800900899,
+   "gain_below": 1.0974326754587327
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 4.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.005154151448283802,
+   "variance": 3.7381241063231956,
+   "gain_above": 0.46478468039344983,
+   "gain_below": 0.4600787571371556
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 4.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.027319753488400496,
+   "variance": 15.543825453355119,
+   "gain_above": 0.9583568033135663,
+   "gain_below": 0.929147662074564
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 4.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.03849355778376401,
+   "variance": 21.04923872307826,
+   "gain_above": 1.0982542585644492,
+   "gain_below": 1.0973863904424592
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 8.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": -0.3975741495723055,
+   "variance": 10.289513201942551,
+   "gain_above": 0.3441569481446634,
+   "gain_below": 0.4415023624574698
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 8.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.17132839579142872,
+   "variance": 58.92989610717257,
+   "gain_above": 0.9705367580948426,
+   "gain_below": 0.919698519054448
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "dose": 8.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": -0.006107544696710015,
+   "variance": 80.69591293343598,
+   "gain_above": 1.1098720186644486,
+   "gain_below": 1.1012870378722341
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 0.5,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.0035658945649965847,
+   "variance": 0.18044613234085072,
+   "gain_above": -0.3539635675870809,
+   "gain_below": -0.3489795292708365
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 0.5,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.012036781260318697,
+   "variance": 0.6417818333841743,
+   "gain_above": -0.6629134427253061,
+   "gain_below": -0.6624009820258792
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 0.5,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": 0.016356305603265193,
+   "variance": 0.505799569107438,
+   "gain_above": -0.5857148018920236,
+   "gain_below": -0.590951859112504
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 1.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.0032261699722813137,
+   "variance": 0.27849863787497064,
+   "gain_above": -0.3554339575739192,
+   "gain_below": -0.34538092681220434
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 1.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.012514385989531349,
+   "variance": 0.9914446533388537,
+   "gain_above": -0.6644856742545097,
+   "gain_below": -0.6573338240475965
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 1.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": 0.014657418516984712,
+   "variance": 0.7814658336532657,
+   "gain_above": -0.5870116284437603,
+   "gain_below": -0.5866340463059075
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 2.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.006035366382447517,
+   "variance": 0.6602452361063607,
+   "gain_above": -0.35173724227969033,
+   "gain_below": -0.34434903258679855
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 2.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.021346294375341465,
+   "variance": 2.347115068926864,
+   "gain_above": -0.6570467065813959,
+   "gain_below": -0.655333275297202
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 2.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": 0.014521499394556159,
+   "variance": 1.8525159492616883,
+   "gain_above": -0.5845438595707703,
+   "gain_below": -0.5819973382201117
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 4.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.03867511129314363,
+   "variance": 2.1356110135175865,
+   "gain_above": -0.3377881962360962,
+   "gain_below": -0.3499146295071048
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 4.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.0701829071601255,
+   "variance": 7.674581453026781,
+   "gain_above": -0.6415014586821677,
+   "gain_below": -0.6623591258203393
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 4.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": 0.022301515888741023,
+   "variance": 6.082631970520802,
+   "gain_above": -0.5804016350747969,
+   "gain_below": -0.5811066585451197
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 8.0,
+   "window_row": 2,
+   "nonzero_fraction": 1.0,
+   "mean": 0.41281615833302054,
+   "variance": 5.731698405327492,
+   "gain_above": -0.24017127265959337,
+   "gain_below": -0.338044800693745
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 8.0,
+   "window_row": 12,
+   "nonzero_fraction": 1.0,
+   "mean": 0.2748581261766373,
+   "variance": 28.59404939256182,
+   "gain_above": -0.617110467062862,
+   "gain_below": -0.6778122992946244
+  },
+  {
+   "outcome": "reactor_pressure",
+   "dose": 8.0,
+   "window_row": 24,
+   "nonzero_fraction": 1.0,
+   "mean": 0.0036569798492995316,
+   "variance": 23.916984291244294,
+   "gain_above": -0.5940356254762744,
+   "gain_below": -0.589874792887121
+  }
+ ],
+ "context_regression": [
+  {
+   "outcome": "reactor_temperature",
+   "rows": "window",
+   "dose": "all",
+   "nrmse": 0.15474749352798048,
+   "low": 0.15272654334126912,
+   "high": 0.1568692347970804
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "window",
+   "dose": 0.5,
+   "nrmse": 0.1890906981471928,
+   "low": 0.18700520524663733,
+   "high": 0.19112180804480766
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "window",
+   "dose": 1.0,
+   "nrmse": 0.18913784234253922,
+   "low": 0.18708406546404863,
+   "high": 0.19116250418277667
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "window",
+   "dose": 2.0,
+   "nrmse": 0.18877549404086613,
+   "low": 0.18701899167385608,
+   "high": 0.1905310991415771
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "window",
+   "dose": 4.0,
+   "nrmse": 0.18428776387312937,
+   "low": 0.1822496402335339,
+   "high": 0.1862767744154952
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "window",
+   "dose": 8.0,
+   "nrmse": 0.1399915963738147,
+   "low": 0.13701938563796842,
+   "high": 0.14314954734016327
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "queried",
+   "dose": "all",
+   "nrmse": 0.25406466415657214,
+   "low": 0.2503440857620942,
+   "high": 0.25779586380506825
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "queried",
+   "dose": 0.5,
+   "nrmse": 0.2836065977362493,
+   "low": 0.2803919210257138,
+   "high": 0.286842533211203
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "queried",
+   "dose": 1.0,
+   "nrmse": 0.2839099145198122,
+   "low": 0.28044101380282677,
+   "high": 0.2874364059093193
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "queried",
+   "dose": 2.0,
+   "nrmse": 0.28317112127664673,
+   "low": 0.27972632825644544,
+   "high": 0.28662919328626235
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "queried",
+   "dose": 4.0,
+   "nrmse": 0.27749842900445115,
+   "low": 0.2732235972617611,
+   "high": 0.2815241721058961
+  },
+  {
+   "outcome": "reactor_temperature",
+   "rows": "queried",
+   "dose": 8.0,
+   "nrmse": 0.24401486990420912,
+   "low": 0.23814486036241625,
+   "high": 0.2497759343082916
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "window",
+   "dose": "all",
+   "nrmse": 0.16229245357852778,
+   "low": 0.1475011883454727,
+   "high": 0.17720008033892778
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "window",
+   "dose": 0.5,
+   "nrmse": 0.16084009231814445,
+   "low": 0.13996125661141115,
+   "high": 0.1813764021833394
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "window",
+   "dose": 1.0,
+   "nrmse": 0.15721613618857033,
+   "low": 0.13558118670946137,
+   "high": 0.17842127452078885
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "window",
+   "dose": 2.0,
+   "nrmse": 0.15589291459269658,
+   "low": 0.13685927654866667,
+   "high": 0.17479254246259426
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "window",
+   "dose": 4.0,
+   "nrmse": 0.15680854229602303,
+   "low": 0.14087325615798346,
+   "high": 0.17280902128708628
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "window",
+   "dose": 8.0,
+   "nrmse": 0.16442363284916753,
+   "low": 0.15032612454500655,
+   "high": 0.17862502219287482
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "queried",
+   "dose": "all",
+   "nrmse": 0.18259666036276342,
+   "low": 0.16558542645706986,
+   "high": 0.19977054658055665
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "queried",
+   "dose": 0.5,
+   "nrmse": 0.17990596443216178,
+   "low": 0.15644488151709526,
+   "high": 0.20357405999505254
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "queried",
+   "dose": 1.0,
+   "nrmse": 0.17665685366034636,
+   "low": 0.15206150139057792,
+   "high": 0.2010860133186408
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "queried",
+   "dose": 2.0,
+   "nrmse": 0.1756056650911123,
+   "low": 0.15369142905665117,
+   "high": 0.19766905387778017
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "queried",
+   "dose": 4.0,
+   "nrmse": 0.17651450075314684,
+   "low": 0.15790288557301813,
+   "high": 0.19523654859516437
+  },
+  {
+   "outcome": "separator_temperature",
+   "rows": "queried",
+   "dose": 8.0,
+   "nrmse": 0.1849787795057544,
+   "low": 0.16876937795693886,
+   "high": 0.20147531072013702
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "window",
+   "dose": "all",
+   "nrmse": 0.12192257579729233,
+   "low": 0.11524569477165711,
+   "high": 0.12869965965885624
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "window",
+   "dose": 0.5,
+   "nrmse": 0.12011818870913857,
+   "low": 0.10883298129153689,
+   "high": 0.13110730634086593
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "window",
+   "dose": 1.0,
+   "nrmse": 0.11895775558254323,
+   "low": 0.10804706103582572,
+   "high": 0.1297415571934489
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "window",
+   "dose": 2.0,
+   "nrmse": 0.11744494085870436,
+   "low": 0.10812463717697778,
+   "high": 0.12663819067170462
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "window",
+   "dose": 4.0,
+   "nrmse": 0.11670363128313765,
+   "low": 0.10918303909219881,
+   "high": 0.12431353731723699
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "window",
+   "dose": 8.0,
+   "nrmse": 0.12377252649980482,
+   "low": 0.11745159402724538,
+   "high": 0.13022258750635954
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "queried",
+   "dose": "all",
+   "nrmse": 0.137576645465624,
+   "low": 0.1292557441477558,
+   "high": 0.1461177903393625
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "queried",
+   "dose": 0.5,
+   "nrmse": 0.1297990179325806,
+   "low": 0.1161143927187774,
+   "high": 0.14359789310289384
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "queried",
+   "dose": 1.0,
+   "nrmse": 0.1287401895629838,
+   "low": 0.11505876648776643,
+   "high": 0.14235553493006053
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "queried",
+   "dose": 2.0,
+   "nrmse": 0.12673496703206885,
+   "low": 0.11488591082865053,
+   "high": 0.1385384662174154
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "queried",
+   "dose": 4.0,
+   "nrmse": 0.12582279263856033,
+   "low": 0.11628917362387858,
+   "high": 0.13542179816761774
+  },
+  {
+   "outcome": "separator_cooling_water_temperature",
+   "rows": "queried",
+   "dose": 8.0,
+   "nrmse": 0.14184116785444362,
+   "low": 0.13376338929744327,
+   "high": 0.14993285171013765
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "window",
+   "dose": "all",
+   "nrmse": 0.5925271721073094,
+   "low": 0.5336136363646632,
+   "high": 0.6510447931536364
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "window",
+   "dose": 0.5,
+   "nrmse": 0.5807943007654799,
+   "low": 0.508101749793135,
+   "high": 0.6542007385841674
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "window",
+   "dose": 1.0,
+   "nrmse": 0.5695686122552488,
+   "low": 0.49313341720895437,
+   "high": 0.6469911306221018
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "window",
+   "dose": 2.0,
+   "nrmse": 0.5734331734623045,
+   "low": 0.5043421598501607,
+   "high": 0.6441836507332201
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "window",
+   "dose": 4.0,
+   "nrmse": 0.5851569988188104,
+   "low": 0.5245090538408688,
+   "high": 0.64632806508823
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "window",
+   "dose": 8.0,
+   "nrmse": 0.5970072925835366,
+   "low": 0.5398926130890864,
+   "high": 0.6541779011835434
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "queried",
+   "dose": "all",
+   "nrmse": 0.6640828834766277,
+   "low": 0.6007088750463224,
+   "high": 0.7271867943708741
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "queried",
+   "dose": 0.5,
+   "nrmse": 0.6542954194405518,
+   "low": 0.5749552520863488,
+   "high": 0.7349885025446663
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "queried",
+   "dose": 1.0,
+   "nrmse": 0.6434606088878964,
+   "low": 0.561004915179947,
+   "high": 0.7275666785051175
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "queried",
+   "dose": 2.0,
+   "nrmse": 0.6462088491896295,
+   "low": 0.5722121566130256,
+   "high": 0.7230782331847907
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "queried",
+   "dose": 4.0,
+   "nrmse": 0.6564868060238,
+   "low": 0.5913992230417654,
+   "high": 0.7226448485586345
+  },
+  {
+   "outcome": "reactor_pressure",
+   "rows": "queried",
+   "dose": 8.0,
+   "nrmse": 0.6685194510095603,
+   "low": 0.6063488641874091,
+   "high": 0.7305923124686579
+  }
+ ],
+ "by_window_row": {
+  "reactor_temperature": {
+   "rms_effect": [
+    5.527220849844137,
+    2.2951200187462177,
+    4.655656908378492,
+    3.158980816135803,
+    4.239587757549566,
+    3.615283889212779,
+    4.021936098215391,
+    3.855761332819518,
+    3.9313138202445033,
+    3.9803217082832747,
+    3.908712833392296,
+    4.028104859815101,
+    3.9082089289825404,
+    4.026112930615603,
+    3.9161340125654465,
+    4.007601452067471,
+    3.928843154553816,
+    3.988420354529926,
+    3.94215302285355,
+    3.972638636352413,
+    3.9493417264691018,
+    3.958723095594998,
+    3.9500157843244175,
+    3.9477828183791117
+   ],
+   "regression_nrmse": [
+    0.3835041715355532,
+    0.651327410648008,
+    0.14787488427375417,
+    0.20036499644929184,
+    0.09542557523318157,
+    0.04623859008971131,
+    0.07399850036065574,
+    0.05856312170910099,
+    0.06814203940774011,
+    0.07489548115243184,
+    0.06279369808944582,
+    0.07960789640048331,
+    0.06727636476592118,
+    0.08220838125358529,
+    0.06956927606068858,
+    0.07972785153757546,
+    0.06991706802909228,
+    0.07569077229111769,
+    0.0662541438309044,
+    0.05668300800590556,
+    0.05523838058965771,
+    0.05668272113756392,
+    0.06036444483284904,
+    0.05987708449139389
+   ]
+  },
+  "separator_temperature": {
+   "rms_effect": [
+    0.6737419194453056,
+    1.6143653385080836,
+    2.3997149889176126,
+    3.2261297156905195,
+    3.5886731247418697,
+    3.840614970114992,
+    3.853531050191789,
+    3.9562164350646865,
+    4.039446003577236,
+    4.213733394359256,
+    4.355875444670355,
+    4.507300857081202,
+    4.608779392644811,
+    4.6960012773302715,
+    4.75899472077568,
+    4.8143037194517895,
+    4.86076665047428,
+    4.903783468987342,
+    4.9427150375196875,
+    4.972790230512876,
+    4.991421588649523,
+    4.998940048511307,
+    5.007606195611631,
+    5.016330336614046
+   ],
+   "regression_nrmse": [
+    0.4029671495017738,
+    0.25541115134546566,
+    0.19933895830376216,
+    0.15704932115444967,
+    0.13374559979067938,
+    0.1228242345974472,
+    0.11667145334486474,
+    0.12072283328873609,
+    0.12489608779148556,
+    0.1320611299784528,
+    0.1349230013525048,
+    0.13935023180478,
+    0.14332558311566027,
+    0.14731520707194234,
+    0.15175767323235004,
+    0.1585830984778113,
+    0.16706141191575544,
+    0.1732602403263929,
+    0.17668807764691133,
+    0.17873964030160325,
+    0.18118999887563741,
+    0.18502754808777422,
+    0.1918677553816089,
+    0.20317263647378359
+   ]
+  },
+  "separator_cooling_water_temperature": {
+   "rms_effect": [
+    0.7879981116441525,
+    1.7953870297294268,
+    2.838121076244456,
+    3.2523184609752716,
+    3.410719546887528,
+    3.324788679968633,
+    3.324348560843326,
+    3.39390029698226,
+    3.5684157880155505,
+    3.76022359363194,
+    3.9287436694185396,
+    4.060721734603203,
+    4.152620010419512,
+    4.23614417937874,
+    4.308394147454038,
+    4.378139727076211,
+    4.445652509142461,
+    4.519264555505911,
+    4.580672677907938,
+    4.629246491802274,
+    4.651953851585047,
+    4.6799220052051895,
+    4.705830864040006,
+    4.744252845217712
+   ],
+   "regression_nrmse": [
+    0.42157424929464044,
+    0.25151295720991285,
+    0.16079699478955214,
+    0.13470879830501412,
+    0.11747137522008862,
+    0.11128559694498627,
+    0.10733437627842032,
+    0.107851164081797,
+    0.1090807331664553,
+    0.11142664429418705,
+    0.11187917805951646,
+    0.11247893975658058,
+    0.11162664547847087,
+    0.10785655930312887,
+    0.10780390341298911,
+    0.11697222260312073,
+    0.12481687712437613,
+    0.12580012305093488,
+    0.12264101826286293,
+    0.11967606489198773,
+    0.11757099281755039,
+    0.1187830620549231,
+    0.12601163375555505,
+    0.13105812416240326
+   ]
+  },
+  "reactor_pressure": {
+   "rms_effect": [
+    0.38273861985088864,
+    1.3534010432540486,
+    1.097456025878495,
+    1.5258764468638548,
+    1.4823058588356286,
+    1.9281027441086158,
+    2.091369296800909,
+    2.443968731851986,
+    2.548396622261057,
+    2.715986144818337,
+    2.7629704695936903,
+    2.8400775408240055,
+    2.877519629710261,
+    2.90912831508156,
+    2.9225020071088292,
+    2.9098060776045074,
+    2.8925965995758456,
+    2.8476026813760975,
+    2.8072555466327334,
+    2.750903301100635,
+    2.708728808509025,
+    2.661227946646747,
+    2.62050039020805,
+    2.574513607945985
+   ],
+   "regression_nrmse": [
+    1.3118878734469248,
+    0.6400261425859527,
+    0.7203901999152212,
+    0.572398738438893,
+    0.5698767847451498,
+    0.48501703920073763,
+    0.4630150580805103,
+    0.43768791533174656,
+    0.43816850733823426,
+    0.44191932131470735,
+    0.4568509998946748,
+    0.47366486062999213,
+    0.49387635269441094,
+    0.5129446959293509,
+    0.5342835654914705,
+    0.5572978248957604,
+    0.5830749141285232,
+    0.6153778728274212,
+    0.6519358783648184,
+    0.6869591900979903,
+    0.7164838593017265,
+    0.7451517332758185,
+    0.7780019565729147,
+    0.8445849256898743
+   ]
+  }
+ }
+}

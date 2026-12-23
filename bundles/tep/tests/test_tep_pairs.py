@@ -109,6 +109,22 @@ def test_gate_catches_every_fault(pairs, field, index, value, check, failing):
     assert {k for k, n in verdict["failures_per_check"].items() if n} == {check}
 
 
+def test_failing_loop_gives_no_statistics_and_no_episodes(pairs, tmp_path):
+    """One stopped arm blocks its whole loop, in the report and in the loader."""
+    arms, alive = pairs.arms.copy(), pairs.alive.copy()
+    arms[2, 4, -1], alive[2, 5] = np.nan, False
+    broken = replace(pairs, arms=arms, alive=alive)
+    result = tp.report(broken, (1, 6))
+    assert result["gate"]["failing_pairs"] == 1
+    assert not {"effects", "context_regression", "by_window_row"} & set(result)
+    (stopped,) = result["stopped_arms"]
+    assert (stopped["seed"], stopped["dose"]) == (5, 8.0)
+    assert stopped["finite_window_rows"] == WINDOW - 1
+    tp.write_pairs(tmp_path / "separator_level.npz", broken)
+    with pytest.raises(ValueError, match="fails the gate"):
+        tp.load_episodes(tmp_path, loops=("separator_level",))
+
+
 def test_archive_round_trip(pairs, tmp_path):
     """Writing and reading keeps every byte."""
     tp.write_pairs(tmp_path / "separator_level.npz", pairs)
@@ -230,5 +246,18 @@ def test_released_pairs_load():
     """The download passes the gate and matches the published statistics."""
     pytest.importorskip("dotime")
     episodes = tp.load_episodes(RELEASED, log=lambda line: None)
-    per_history = sum(len(h) for h in tp.HEADLINE.values())
+    per_history = sum(len(tp.HEADLINE[loop]) for loop in tp.PASSED)
     assert len(episodes) == 250 * len(tp.DOSES) * len(tp.QUERY_ROWS) * per_history
+    with pytest.raises(ValueError, match="no secondary outcome"):
+        tp.load_episodes(RELEASED, outcomes="secondary", log=lambda line: None)
+
+
+@pytest.mark.skipif(not RELEASED.exists(), reason="released pairs not downloaded")
+def test_released_verdicts_match_the_loader_default():
+    """The loader offers exactly the loops whose released pairs pass the gate."""
+    folders = {
+        loop: RELEASED if loop in tp.PASSED else RELEASED / "failed_gate"
+        for loop in tp.LOOPS
+    }
+    passed = [x for x, f in folders.items() if tp.gate(tp.read_pairs(f, x))["passed"]]
+    assert tuple(passed) == tp.PASSED
